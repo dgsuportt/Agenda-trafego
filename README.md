@@ -1,16 +1,21 @@
-# Agenda LIGUE 180 com Escala Editável
+# Agenda LIGUE 180 - App PWA com lembrete de folga
 
-Arquivos prontos para GitHub Pages.
+## O que foi adicionado
+- Escala com P = Presencial, H = Home office e F = Folga.
+- Lembrete automático um dia antes da folga.
+- Configuração de horário do lembrete em `Configurações`.
+- Botão para ativar notificações.
+- PWA: pode instalar no celular como aplicativo.
 
-## Como atualizar no GitHub
-1. Extraia este ZIP.
-2. No repositório `Agenda-trafego`, clique em **Add file > Upload files**.
-3. Arraste `index.html` e a pasta `assets`.
-4. Clique em **Commit changes**.
+## Como publicar
+Suba todos os arquivos no GitHub:
+- index.html
+- manifest.webmanifest
+- sw.js
+- README.md
+- pasta assets
 
-## Recursos
-- Dashboard com tarefas do dia.
-- Tarefas atrasadas em vermelho.
-- Eventos futuros com botão de WhatsApp.
-- Escala editável com data, horário, tipo, home office ou presencial.
-- Dados salvos no navegador via localStorage.
+Depois acesse o site pelo celular e escolha "Adicionar à tela inicial".
+
+## Observação sobre notificações
+Em sites estáticos no GitHub Pages, as notificações funcionam melhor quando o app já foi aberto/instalado e o navegador permitiu notificações. Para lembrete 100% garantido mesmo com o celular bloqueado por vários dias, o ideal é integrar com Google Agenda ou Firebase.

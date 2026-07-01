@@ -3,49 +3,105 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Agenda de Rotina | Planejamento de Tráfego</title>
+  <title>Agenda Ligue 180</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="hero">
-    <div>
-      <p class="eyebrow">Agenda operacional</p>
-      <h1>Rotina de Planejamento de Tráfego</h1>
-      <p id="todayLabel" class="today"></p>
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="assets/logo-ligue180.jpeg" alt="Logo Ligue 180" />
     </div>
-    <div class="actions">
-      <button id="prevMonth" title="Mês anterior">‹</button>
-      <button id="todayBtn">Hoje</button>
-      <button id="nextMonth" title="Próximo mês">›</button>
+    <nav>
+      <a class="active" href="#visao">⌂ Visão Geral</a>
+      <a href="#agenda">▣ Agenda Diária</a>
+      <a href="#calendario">◫ Calendário</a>
+      <a href="#estatisticas">▥ Estatísticas</a>
+      <a href="#resumo">▤ Resumo</a>
+    </nav>
+    <div class="profile">
+      <div class="avatar">DG</div>
+      <div><strong>DG Support</strong><span>Planejamento</span></div>
     </div>
-  </header>
+    <div class="cause-card">
+      <strong>LIGUE 180</strong>
+      <span>Central de Atendimento à Mulher</span>
+      <p>Todos por elas.<br><b>Todos os dias.</b></p>
+    </div>
+  </aside>
 
-  <main>
-    <section class="summary" aria-label="Resumo do dia">
-      <article><span id="doneCount">0</span><small>Concluídas hoje</small></article>
-      <article><span id="pendingCount">0</span><small>Pendentes hoje</small></article>
-      <article class="danger"><span id="lateCount">0</span><small>Atrasadas no mês</small></article>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1>Bom dia, DG! 👋</h1>
+        <p id="todayLabel">Carregando data...</p>
+      </div>
+      <div class="top-actions">
+        <button id="themeBtn" title="Alternar tema">☀️ / 🌙</button>
+        <button id="todayBtn">Hoje</button>
+        <button id="resetTodayBtn" class="ghost">Limpar hoje</button>
+      </div>
+    </header>
+
+    <section id="visao" class="cards">
+      <article class="card progress-card">
+        <span>Produtividade de Hoje</span>
+        <div class="ring" id="progressRing"><b id="productivity">0%</b></div>
+        <small id="progressText">0 de 0 tarefas concluídas</small>
+      </article>
+      <article class="card metric"><span>Concluídas</span><strong id="doneCount">0</strong><small>tarefas feitas</small></article>
+      <article class="card metric orange"><span>Pendentes</span><strong id="pendingCount">0</strong><small>ainda para fazer</small></article>
+      <article class="card metric red"><span>Atrasadas</span><strong id="lateCount">0</strong><small>precisam de atenção</small></article>
+      <article class="card metric purple"><span>Streak</span><strong id="streakCount">0</strong><small>dias produtivos 🔥</small></article>
     </section>
 
-    <section class="panel today-panel">
-      <div class="section-title">
-        <h2>Tarefas de hoje</h2>
-        <p>Marque o que foi realizado. O site salva no navegador.</p>
-      </div>
-      <div id="todayTasks" class="task-list"></div>
+    <section class="grid">
+      <article id="agenda" class="panel agenda-panel">
+        <div class="panel-head">
+          <h2>▣ Agenda de Hoje</h2>
+          <button id="addTaskBtn">+ Adicionar tarefa</button>
+        </div>
+        <div id="todayTasks" class="task-list"></div>
+        <div class="legend"><span class="dot ok"></span>Concluída <span class="dot warn"></span>Pendente <span class="dot danger"></span>Atrasada</div>
+      </article>
+
+      <aside class="right-col">
+        <article id="calendario" class="panel">
+          <div class="panel-head compact">
+            <button id="prevMonth">‹</button>
+            <h2 id="monthTitle">Calendário</h2>
+            <button id="nextMonth">›</button>
+          </div>
+          <div class="calendar-head"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+          <div id="calendar" class="calendar"></div>
+          <div class="legend small"><span class="dot ok"></span>Bom dia <span class="dot warn"></span>Regular <span class="dot danger"></span>Ruim <span class="dot muted"></span>Sem dados</div>
+        </article>
+        <article id="estatisticas" class="panel">
+          <div class="panel-head"><h2>▥ Desempenho da Semana</h2><span id="weekAverage">0%</span></div>
+          <div id="weekBars" class="bars"></div>
+        </article>
+      </aside>
     </section>
 
-    <section class="panel">
-      <div class="section-title">
-        <h2 id="monthTitle">Calendário</h2>
-        <p>Itens não realizados em datas passadas aparecem em vermelho.</p>
+    <section id="resumo" class="summary-panel panel">
+      <div><h2>▤ Resumo do Mês</h2></div>
+      <div class="summary-items">
+        <div><span>Dias produtivos</span><strong id="productiveDays">0</strong></div>
+        <div><span>Tarefas concluídas</span><strong id="monthDonePct">0%</strong></div>
+        <div><span>Tarefas pendentes</span><strong id="monthPendingPct">0%</strong></div>
+        <div><span>Dias consecutivos</span><strong id="monthStreak">0 dias</strong></div>
       </div>
-      <div class="calendar-head">
-        <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
-      </div>
-      <div id="calendar" class="calendar"></div>
+      <blockquote>“Disciplina é escolher entre o que você quer agora e o que você mais quer.”</blockquote>
     </section>
   </main>
+
+  <dialog id="taskDialog">
+    <form method="dialog" id="taskForm">
+      <h3>Adicionar tarefa para hoje</h3>
+      <input id="taskName" placeholder="Nome da tarefa" required />
+      <input id="taskTime" type="time" value="14:00" />
+      <menu><button value="cancel">Cancelar</button><button id="saveTask" value="default">Salvar</button></menu>
+    </form>
+  </dialog>
 
   <script src="tasks.js"></script>
   <script src="script.js"></script>

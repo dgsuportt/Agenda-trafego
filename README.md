@@ -1,29 +1,16 @@
-# Agenda Ligue 180 - Dashboard
+# Agenda LIGUE 180 com Escala Editável
 
-Site estático para GitHub Pages com dashboard, checklist diário, calendário, estatísticas e logo do LIGUE 180.
-
-## Arquivos
-
-- `index.html`
-- `style.css`
-- `script.js`
-- `tasks.js`
-- `assets/logo-ligue180.jpeg`
+Arquivos prontos para GitHub Pages.
 
 ## Como atualizar no GitHub
-
-1. Entre no repositório `Agenda-trafego`.
-2. Clique em **Add file > Upload files**.
-3. Arraste todos os arquivos e a pasta `assets` deste pacote.
+1. Extraia este ZIP.
+2. No repositório `Agenda-trafego`, clique em **Add file > Upload files**.
+3. Arraste `index.html` e a pasta `assets`.
 4. Clique em **Commit changes**.
-5. Aguarde 1 a 3 minutos para o GitHub Pages atualizar.
 
-## Funcionamento
-
-- A data atualiza automaticamente pelo navegador.
-- Tarefas concluídas ficam salvas no navegador com `localStorage`.
-- Tarefas não realizadas em datas passadas aparecem como atraso no dashboard/calendário.
-- É possível adicionar tarefas extras para o dia.
-- Tem modo claro/escuro.
-
-> Observação: por ser site estático, as marcações ficam salvas apenas no dispositivo/navegador usado.
+## Recursos
+- Dashboard com tarefas do dia.
+- Tarefas atrasadas em vermelho.
+- Eventos futuros com botão de WhatsApp.
+- Escala editável com data, horário, tipo, home office ou presencial.
+- Dados salvos no navegador via localStorage.

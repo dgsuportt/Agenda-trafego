@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agenda de Rotina | Planejamento de Tráfego</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Agenda operacional</p>
+      <h1>Rotina de Planejamento de Tráfego</h1>
+      <p id="todayLabel" class="today"></p>
+    </div>
+    <div class="actions">
+      <button id="prevMonth" title="Mês anterior">‹</button>
+      <button id="todayBtn">Hoje</button>
+      <button id="nextMonth" title="Próximo mês">›</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="summary" aria-label="Resumo do dia">
+      <article><span id="doneCount">0</span><small>Concluídas hoje</small></article>
+      <article><span id="pendingCount">0</span><small>Pendentes hoje</small></article>
+      <article class="danger"><span id="lateCount">0</span><small>Atrasadas no mês</small></article>
+    </section>
+
+    <section class="panel today-panel">
+      <div class="section-title">
+        <h2>Tarefas de hoje</h2>
+        <p>Marque o que foi realizado. O site salva no navegador.</p>
+      </div>
+      <div id="todayTasks" class="task-list"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <h2 id="monthTitle">Calendário</h2>
+        <p>Itens não realizados em datas passadas aparecem em vermelho.</p>
+      </div>
+      <div class="calendar-head">
+        <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+      </div>
+      <div id="calendar" class="calendar"></div>
+    </section>
+  </main>
+
+  <script src="tasks.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

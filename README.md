@@ -1,21 +1,24 @@
-# Agenda LIGUE 180 - App PWA com lembrete de folga
+# Agenda Edgar - Ligue 180 v2
 
-## O que foi adicionado
-- Escala com P = Presencial, H = Home office e F = Folga.
-- Lembrete automático um dia antes da folga.
-- Configuração de horário do lembrete em `Configurações`.
-- Botão para ativar notificações.
-- PWA: pode instalar no celular como aplicativo.
+Sistema PWA para GitHub Pages com:
+
+- Nome Edgar
+- Data automática do navegador
+- Checklist diário, semanal e mensal editável
+- Escala de julho/2026 com P/H/F e horários 8, 16, 0 e 11
+- Eventos futuros com botão de WhatsApp
+- Lembrete um dia antes da folga via aviso no sistema e arquivo .ics para Calendário do iPhone
+- Instalação no iPhone via Safari > Compartilhar > Adicionar à Tela de Início
 
 ## Como publicar
-Suba todos os arquivos no GitHub:
-- index.html
-- manifest.webmanifest
-- sw.js
-- README.md
-- pasta assets
 
-Depois acesse o site pelo celular e escolha "Adicionar à tela inicial".
+1. Extraia este ZIP.
+2. No GitHub, abra o repositório Agenda-trafego.
+3. Clique em Add file > Upload files.
+4. Arraste todos os arquivos extraídos.
+5. Clique em Commit changes.
+6. Aguarde 1 a 3 minutos e atualize o site.
 
-## Observação sobre notificações
-Em sites estáticos no GitHub Pages, as notificações funcionam melhor quando o app já foi aberto/instalado e o navegador permitiu notificações. Para lembrete 100% garantido mesmo com o celular bloqueado por vários dias, o ideal é integrar com Google Agenda ou Firebase.
+## Observação sobre iPhone
+
+Sites PWA no iPhone têm limitações para notificações automáticas. Para alertas confiáveis, use o botão de baixar calendário das folgas ou o botão do dia de folga, que gera eventos .ics com alarme 1 dia antes.
